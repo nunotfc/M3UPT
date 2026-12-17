@@ -4,14 +4,14 @@
 #
 # The CDN sometimes serves a cached gzip copy of these playlists to clients that
 # did not ask for compression, which breaks players such as VLC or BASS. A query
-# string that changes on every run avoids those copies.
+# string that changes on every run helps to avoid those copies.
 
 BASE="https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil"
 UA="Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0"
 FILE="RTP1.m3u8"
 NOW=$(date +%s)
 
-MASTER=$(curl -sf --max-time 15 --retry 2 -A "$UA" \
+MASTER=$(curl -sf --compressed --max-time 15 --retry 2 -A "$UA" \
   -H "Origin: https://www.rtp.pt" \
   -e "https://www.rtp.pt/play/direto/rtp1" \
   "$BASE/playlist.m3u8?nodrm=$NOW" | tr -d '\r\0')
