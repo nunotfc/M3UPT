@@ -14,6 +14,9 @@ jobs:
       - name: update streams
         run: cd M3U && bash streams.sh
 
+      - name: update RTP 1 stream
+        run: cd M3U && bash streams_rtp.sh
+
       - name: setup git config
         run: |
           git config user.name "🚀 HAL 9000"
